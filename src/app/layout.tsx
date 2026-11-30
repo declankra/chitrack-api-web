@@ -4,7 +4,6 @@ import "./globals.css";
 import { Inter } from "next/font/google";
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
-import { Providers } from './providers';
 import { SpeedInsights } from "@vercel/speed-insights/next"
 import { Agentation } from "agentation";
 
@@ -90,11 +89,9 @@ export default function RootLayout({
         className={`${inter.variable} antialiased min-h-screen w-full overflow-x-hidden`}
         suppressHydrationWarning
       >
-        <Providers>
-          <Header />
-          <main className="w-full overflow-x-hidden">{children}<SpeedInsights /></main>
-          <Footer />
-        </Providers>
+        <Header />
+        <main className="w-full overflow-x-hidden">{children}<SpeedInsights /></main>
+        <Footer />
         {/* the feedback toolbar: local dev and Vercel previews, never production */}
         {(process.env.NODE_ENV === "development" || process.env.VERCEL_ENV === "preview") && <Agentation />}
       </body>
